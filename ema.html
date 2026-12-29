@@ -398,6 +398,84 @@ nav a:hover::after{
   color:var(--accent);
 }
 
+/* ÚNETE AL ECOSISTEMA (estilo AJE) */
+.unete{
+  padding:120px 8%;
+  background:linear-gradient(135deg,var(--primary),var(--primary-deep));
+  color:#fff;
+  text-align:center;
+}
+
+.unete h2{
+  font-size:48px;
+  font-weight:700;
+  margin-bottom:20px;
+}
+
+.unete .intro{
+  max-width:800px;
+  margin:0 auto 60px;
+  font-size:18px;
+  opacity:0.9;
+  line-height:1.7;
+}
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:40px;
+  max-width:1200px;
+  margin:0 auto 80px;
+}
+
+.stat-item{
+  padding:40px 20px;
+  background:rgba(255,255,255,0.05);
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,0.1);
+  transition:0.3s ease;
+}
+
+.stat-item:hover{
+  background:rgba(255,255,255,0.1);
+  transform:translateY(-8px);
+}
+
+.stat-number{
+  font-size:56px;
+  font-weight:800;
+  color:var(--accent);
+  margin-bottom:10px;
+  line-height:1;
+}
+
+.stat-label{
+  font-size:16px;
+  opacity:0.8;
+  font-weight:400;
+}
+
+.unete-text{
+  max-width:900px;
+  margin:0 auto 60px;
+  font-size:18px;
+  line-height:1.8;
+  opacity:0.9;
+}
+
+.unete-text strong{
+  color:var(--accent);
+  font-weight:600;
+}
+
+.cta-group{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:60px;
+}
+
 /* REDES GLOBALES */
 .redes{
   background:linear-gradient(135deg,var(--primary),var(--primary-deep));
@@ -655,6 +733,19 @@ footer a:hover{
   section{
     padding:80px 5%;
   }
+  
+  .stat-number{
+    font-size:42px;
+  }
+  
+  .cta-group{
+    flex-direction:column;
+    align-items:center;
+  }
+  
+  .cta-group .btn{
+    margin-left:0;
+  }
 }
 </style>
 </head>
@@ -667,15 +758,15 @@ footer a:hover{
   <nav>
     <a href="#manifiesto" data-es="Manifiesto" data-en="Manifesto">Manifiesto</a>
     <a href="#divisiones" data-es="Divisiones" data-en="Divisions">Divisiones</a>
+    <a href="#unete" data-es="Únete" data-en="Join Us">Únete</a>
     <a href="#redes" data-es="Redes Globales" data-en="Global Networks">Redes Globales</a>
     <a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
     <span class="lang-btn" onclick="toggleLang()">ES / EN</span>
   </nav>
 </header>
 
-<!-- HERO CON VIDEO DE YOUTUBE -->
+<!-- HERO CON VIDEO -->
 <section class="hero">
-  <!-- Reemplaza el src con tu video de YouTube -->
   <iframe 
     class="hero-video" 
     src="https://www.youtube.com/embed/TU_VIDEO_ID?autoplay=1&mute=1&loop=1&playlist=TU_VIDEO_ID&controls=0&showinfo=0&rel=0" 
@@ -695,8 +786,8 @@ footer a:hover{
       <button class="btn btn-primary" onclick="document.getElementById('divisiones').scrollIntoView({behavior:'smooth'})" data-es="Explorar el Ecosistema" data-en="Explore the Ecosystem">
         Explorar el Ecosistema
       </button>
-      <button class="btn btn-outline" onclick="document.getElementById('redes').scrollIntoView({behavior:'smooth'})" data-es="Únete a la Red" data-en="Join the Network">
-        Únete a la Red
+      <button class="btn btn-outline" onclick="document.getElementById('unete').scrollIntoView({behavior:'smooth'})" data-es="Únete al Ecosistema" data-en="Join the Ecosystem">
+        Únete al Ecosistema
       </button>
     </div>
   </div>
@@ -704,7 +795,6 @@ footer a:hover{
 
 <!-- SECCIÓN CON IMAGEN DE FONDO -->
 <section class="section-image">
-  <!-- Reemplaza con tu imagen -->
   <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920" alt="Equipo EMAGES" class="section-image-bg">
   <div class="section-image-overlay"></div>
   <div class="section-image-content fade-in">
@@ -774,6 +864,54 @@ footer a:hover{
       <p data-es="Reclutamiento, selección y evaluación de talento humano. Tests psicotécnicos y desarrollo profesional." data-en="Recruitment, selection and evaluation of human talent. Psychotechnical tests and professional development.">Reclutamiento, selección y evaluación de talento humano. Tests psicotécnicos y desarrollo profesional.</p>
       <a href="mailto:humancapital@emagesgroup.com" class="email">humancapital@emagesgroup.com</a>
     </div>
+  </div>
+</section>
+
+<!-- ÚNETE AL ECOSISTEMA (estilo AJE) -->
+<section id="unete" class="unete">
+  <h2 data-es="Únete al Ecosistema EMAGES" data-en="Join the EMAGES Ecosystem">Únete al Ecosistema EMAGES</h2>
+  <p class="intro" data-es="En EMAGES nos preocupamos por ofrecerte un gran ambiente de crecimiento. ¡Te inspiramos a construir futuro con nosotros!" data-en="At EMAGES we care about offering you a great growth environment. We inspire you to build the future with us!">
+    En EMAGES nos preocupamos por ofrecerte un gran ambiente de crecimiento. ¡Te inspiramos a construir futuro con nosotros!
+  </p>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-item fade-in">
+      <div class="stat-number">6</div>
+      <div class="stat-label" data-es="Divisiones estratégicas" data-en="Strategic divisions">Divisiones estratégicas</div>
+    </div>
+    <div class="stat-item fade-in">
+      <div class="stat-number">4</div>
+      <div class="stat-label" data-es="Redes globales" data-en="Global networks">Redes globales</div>
+    </div>
+    <div class="stat-item fade-in">
+      <div class="stat-number">10+</div>
+      <div class="stat-label" data-es="Años de visión" data-en="Years of vision">Años de visión</div>
+    </div>
+    <div class="stat-item fade-in">
+      <div class="stat-number">∞</div>
+      <div class="stat-label" data-es="Oportunidades" data-en="Opportunities">Oportunidades</div>
+    </div>
+  </div>
+
+  <div class="unete-text fade-in">
+    <p data-es="Desde que nacimos como ecosistema, tenemos como prioridad que todos nuestros colaboradores y estudiantes cumplan sus sueños. Nos inspiran los logros de nuestro equipo para convertirnos en una plataforma sólida y con un ambiente auténtico, de confianza y de responsabilidad con el mundo." data-en="Since we were born as an ecosystem, our priority is that all our collaborators and students fulfill their dreams. We are inspired by the achievements of our team to become a solid platform with an authentic environment, of trust and responsibility with the world.">
+      Desde que nacimos como ecosistema, tenemos como prioridad que todos nuestros colaboradores y estudiantes cumplan sus sueños. Nos inspiran los logros de nuestro equipo para convertirnos en una plataforma sólida y con un ambiente auténtico, de confianza y de responsabilidad con el mundo.
+    </p>
+    <br>
+    <p data-es="Estamos convencidos de que tener equipos de trabajo diversos tiene un impacto positivo en la creatividad e innovación, lo que nos permite alcanzar nuestros objetivos." data-en="We are convinced that having diverse work teams has a positive impact on creativity and innovation, which allows us to achieve our goals.">
+      Estamos convencidos de que tener equipos de trabajo diversos tiene un impacto positivo en la creatividad e innovación, lo que nos permite alcanzar nuestros objetivos.
+    </p>
+  </div>
+
+  <!-- CTAs -->
+  <div class="cta-group">
+    <a class="btn btn-primary" href="https://wa.me/51930175586?text=Hola%20EMAGES%20GROUP,%20deseo%20unirme%20al%20ecosistema." target="_blank" data-es="Únete por WhatsApp" data-en="Join via WhatsApp">
+      Únete por WhatsApp
+    </a>
+    <a class="btn btn-outline" href="mailto:hola@emagesgroup.com?subject=Quiero%20unirme%20al%20ecosistema%20EMAGES" data-es="Escríbenos un correo" data-en="Send us an email">
+      Escríbenos un correo
+    </a>
   </div>
 </section>
 
