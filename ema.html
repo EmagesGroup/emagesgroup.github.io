@@ -1,31 +1,846 @@
-<section id="redes">
-<h2 class="section-title">Redes Globales EMAGES</h2>
-<p style="text-align:center; max-width:700px; margin:0 auto 50px; color:var(--text-soft);">
-Comunidades oficiales del ecosistema EMAGES. Conectando empleo, negocios y talento alrededor del mundo.
-</p>
-<div class="grid">
-<div class="card">
-<i data-lucide="globe" class="icon"></i>
-<h3>Asia Network</h3>
-<p>Connecting Jobs, Business & Talent Across Asia</p>
-</div>
-<div class="card">
-<i data-lucide="globe" class="icon"></i>
-<h3>Africa Network</h3>
-<p>Connecting Jobs, Business & Talent Across Africa</p>
-</div>
-<div class="card">
-<i data-lucide="globe" class="icon"></i>
-<h3>Russia Network</h3>
-<p>Connecting Business, Jobs & Talent Across Russia</p>
-</div>
-<div class="card">
-<i data-lucide="globe" class="icon"></i>
-<h3>Metro Manila</h3>
-<p>Jobs, Marketplace & Talent in the Philippines</p>
-</div>
-</div>
-<div style="text-align:center; margin-top:50px;">
-<a class="btn btn-primary" href="#contacto">Únete a la red</a>
-</div>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EMAGES GROUP - Ecosistema empresarial de soluciones integrales: educación, talento, marketing, comercio, consultoría y capital humano.">
+<title>EMAGES GROUP | Un ecosistema. Múltiples soluciones.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root{
+  --primary:#0F1C2E;
+  --primary-deep:#0A1422;
+  --accent:#F39C12;
+  --accent-soft:#E67E22;
+  --light:#F5F7FA;
+  --text-soft:#6B7280;
+  --border:rgba(15,28,46,0.08);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#ffffff;
+  color:#1F2937;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  width:100%;
+  top:0;
+  background:rgba(255,255,255,0.96);
+  backdrop-filter:blur(14px);
+  padding:18px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+  box-shadow:0 4px 30px rgba(0,0,0,0.04);
+}
+
+header h1{
+  color:var(--primary);
+  font-size:18px;
+  font-weight:700;
+  letter-spacing:1.5px;
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+nav a{
+  color:#374151;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:500;
+  position:relative;
+  transition:0.3s ease;
+}
+
+nav a::after{
+  content:"";
+  position:absolute;
+  bottom:-6px;
+  left:0;
+  width:0;
+  height:2px;
+  background:var(--accent);
+  transition:0.3s ease;
+}
+
+nav a:hover{
+  color:var(--primary);
+}
+
+nav a:hover::after{
+  width:100%;
+}
+
+.lang-btn{
+  cursor:pointer;
+  font-size:13px;
+  color:var(--primary);
+  font-weight:600;
+  padding:6px 14px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  transition:0.3s ease;
+}
+
+.lang-btn:hover{
+  background:var(--primary);
+  color:#fff;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:0 10%;
+  color:#fff;
+  background:
+    linear-gradient(rgba(10,20,34,0.85),rgba(15,28,46,0.85)),
+    url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070');
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+}
+
+.hero h2{
+  font-size:52px;
+  font-weight:600;
+  max-width:900px;
+  line-height:1.2;
+}
+
+.hero span{
+  display:block;
+  font-weight:300;
+  font-size:19px;
+  margin-top:25px;
+  opacity:0.9;
+  max-width:700px;
+}
+
+/* BOTONES */
+.btn{
+  padding:15px 36px;
+  border-radius:40px;
+  border:none;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:600;
+  margin-top:40px;
+  transition:all 0.4s ease;
+  letter-spacing:0.5px;
+  text-decoration:none;
+  display:inline-block;
+}
+
+.btn-primary{
+  background:var(--accent);
+  color:#fff;
+  box-shadow:0 12px 35px rgba(243,156,18,0.35);
+}
+
+.btn-primary:hover{
+  background:var(--accent-soft);
+  transform:translateY(-4px);
+}
+
+.btn-outline{
+  background:transparent;
+  color:#fff;
+  border:2px solid #fff;
+  margin-left:15px;
+}
+
+.btn-outline:hover{
+  background:#fff;
+  color:var(--primary);
+}
+
+/* SECTIONS */
+section{
+  padding:120px 8%;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:20px;
+  font-size:34px;
+  font-weight:600;
+  color:var(--primary);
+}
+
+.section-subtitle{
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 80px;
+  color:var(--text-soft);
+  font-size:16px;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:40px;
+}
+
+/* CARDS */
+.card{
+  padding:45px 35px;
+  border-radius:26px;
+  background:#ffffff;
+  box-shadow:0 20px 60px rgba(0,0,0,0.05);
+  transition:all 0.6s cubic-bezier(.19,1,.22,1);
+  opacity:0;
+  transform:translateY(40px);
+  border:1px solid var(--border);
+}
+
+.card.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.card:hover{
+  transform:translateY(-12px);
+  box-shadow:0 30px 80px rgba(0,0,0,0.08);
+  border-color:var(--accent);
+}
+
+.card h3{
+  margin-top:22px;
+  font-size:19px;
+  color:var(--primary);
+  font-weight:600;
+}
+
+.card p{
+  font-size:14px;
+  margin-top:14px;
+  color:var(--text-soft);
+  line-height:1.7;
+}
+
+.card .email{
+  display:inline-block;
+  margin-top:18px;
+  font-size:13px;
+  color:var(--accent);
+  font-weight:500;
+  text-decoration:none;
+}
+
+.card .email:hover{
+  text-decoration:underline;
+}
+
+.icon{
+  width:46px;
+  height:46px;
+  stroke-width:1.5;
+  color:var(--accent);
+}
+
+/* MANIFIESTO */
+.manifiesto{
+  background:var(--light);
+  text-align:center;
+}
+
+.manifiesto blockquote{
+  max-width:800px;
+  margin:0 auto;
+  font-size:17px;
+  color:var(--text-soft);
+  line-height:1.9;
+  font-style:italic;
+}
+
+.manifiesto blockquote strong{
+  display:block;
+  margin-top:30px;
+  color:var(--primary);
+  font-style:normal;
+  font-size:19px;
+}
+
+/* REDES GLOBALES */
+.redes{
+  background:linear-gradient(135deg,var(--primary),var(--primary-deep));
+  color:#fff;
+}
+
+.redes .section-title{
+  color:#fff;
+}
+
+.redes .section-subtitle{
+  color:rgba(255,255,255,0.75);
+}
+
+.redes .card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  backdrop-filter:blur(10px);
+}
+
+.redes .card h3{
+  color:#fff;
+}
+
+.redes .card p{
+  color:rgba(255,255,255,0.75);
+}
+
+.redes .icon{
+  color:var(--accent);
+}
+
+/* FORMULARIO REGISTRO REDES */
+.form-redes{
+  max-width:600px;
+  margin:60px auto 0;
+  background:rgba(255,255,255,0.08);
+  padding:40px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,0.15);
+}
+
+.form-redes h4{
+  text-align:center;
+  margin-bottom:25px;
+  font-size:20px;
+  color:#fff;
+}
+
+.form-redes input,
+.form-redes select{
+  width:100%;
+  padding:14px 18px;
+  margin-bottom:15px;
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:10px;
+  background:rgba(255,255,255,0.1);
+  color:#fff;
+  font-size:14px;
+  font-family:'Poppins',sans-serif;
+}
+
+.form-redes input::placeholder{
+  color:rgba(255,255,255,0.5);
+}
+
+.form-redes input:focus,
+.form-redes select:focus{
+  outline:none;
+  border-color:var(--accent);
+  background:rgba(255,255,255,0.15);
+}
+
+.form-redes select option{
+  background:var(--primary);
+  color:#fff;
+}
+
+.form-redes button{
+  width:100%;
+  padding:15px;
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s ease;
+  font-family:'Poppins',sans-serif;
+}
+
+.form-redes button:hover{
+  background:var(--accent-soft);
+}
+
+/* CONTACTO */
+.contacto{
+  text-align:center;
+  background:var(--light);
+}
+
+.contacto h3{
+  font-size:36px;
+  color:var(--primary);
+  margin-bottom:25px;
+}
+
+.contacto p{
+  max-width:750px;
+  margin:0 auto 35px;
+  color:var(--text-soft);
+  font-size:15px;
+}
+
+.contacto-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+  max-width:900px;
+  margin:50px auto 0;
+  text-align:left;
+}
+
+.contacto-item{
+  background:#fff;
+  padding:30px;
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.04);
+}
+
+.contacto-item h4{
+  color:var(--primary);
+  font-size:15px;
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.contacto-item a{
+  color:var(--accent);
+  text-decoration:none;
+  font-size:14px;
+  font-weight:500;
+}
+
+.contacto-item a:hover{
+  text-decoration:underline;
+}
+
+/* WHATSAPP */
+.btn-whatsapp{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:#25D366;
+  color:#fff !important;
+  padding:16px 40px;
+  border-radius:50px;
+  font-size:15px;
+  font-weight:600;
+  text-decoration:none;
+  transition:0.3s ease;
+  box-shadow:0 10px 30px rgba(37,211,102,0.35);
+}
+
+.btn-whatsapp:hover{
+  background:#1ebe5d;
+  transform:translateY(-4px);
+}
+
+/* FOOTER */
+footer{
+  background:linear-gradient(135deg,var(--primary),var(--primary-deep));
+  color:#fff;
+  padding:90px 8% 40px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:50px;
+  max-width:1200px;
+  margin:auto;
+}
+
+footer h3{
+  margin-bottom:20px;
+  font-size:18px;
+}
+
+footer h4{
+  margin-bottom:25px;
+  color:var(--accent);
+  font-size:14px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+footer p{
+  font-size:14px;
+  opacity:0.85;
+  line-height:1.7;
+}
+
+footer a{
+  display:block;
+  color:#ffffff;
+  text-decoration:none;
+  margin-bottom:10px;
+  transition:0.3s ease;
+  font-size:14px;
+}
+
+footer a:hover{
+  color:var(--accent);
+  transform:translateX(6px);
+}
+
+.footer-legal{
+  text-align:center;
+  margin-top:60px;
+  padding-top:30px;
+  border-top:1px solid rgba(255,255,255,0.1);
+}
+
+.footer-legal p{
+  font-size:11px;
+  opacity:0.5;
+  letter-spacing:0.5px;
+  margin-bottom:8px;
+}
+
+.footer-legal .copyright{
+  font-size:11px;
+  opacity:0.4;
+}
+
+/* ANIMACIONES */
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* RESPONSIVE */
+@media (max-width:768px){
+  header{
+    padding:15px 5%;
+  }
+  
+  header h1{
+    font-size:15px;
+  }
+  
+  nav a{
+    display:none;
+  }
+  
+  .hero h2{
+    font-size:32px;
+  }
+  
+  .hero span{
+    font-size:15px;
+  }
+  
+  section{
+    padding:80px 5%;
+  }
+  
+  .section-title{
+    font-size:26px;
+  }
+  
+  .btn-outline{
+    margin-left:0;
+    margin-top:15px;
+  }
+  
+  .form-redes{
+    padding:25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <h1>EMAGES GROUP</h1>
+  <nav>
+    <a href="#manifiesto" data-es="Manifiesto" data-en="Manifesto">Manifiesto</a>
+    <a href="#divisiones" data-es="Divisiones" data-en="Divisions">Divisiones</a>
+    <a href="#redes" data-es="Redes Globales" data-en="Global Networks">Redes Globales</a>
+    <a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+    <span class="lang-btn" onclick="toggleLang()">ES / EN</span>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h2 id="hero-title" data-es='Formación que impulsa.<br>Talento que evoluciona.<br>Futuro que se construye.' data-en='Training that empowers.<br>Talent that evolves.<br>Future that is built.'>
+    Formación que impulsa.<br>Talento que evoluciona.<br>Futuro que se construye.
+    <span data-es="Un ecosistema empresarial que integra educación, imagen, marketing, comercio, consultoría y capital humano." data-en="A business ecosystem integrating education, image, marketing, commerce, consulting and human capital.">
+      Un ecosistema empresarial que integra educación, imagen, marketing, comercio, consultoría y capital humano.
+    </span>
+  </h2>
+  <div>
+    <button class="btn btn-primary" onclick="document.getElementById('divisiones').scrollIntoView({behavior:'smooth'})" data-es="Explorar el Ecosistema" data-en="Explore the Ecosystem">
+      Explorar el Ecosistema
+    </button>
+    <button class="btn btn-outline" onclick="document.getElementById('redes').scrollIntoView({behavior:'smooth'})" data-es="Únete a la Red" data-en="Join the Network">
+      Únete a la Red
+    </button>
+  </div>
 </section>
+
+<!-- MANIFIESTO -->
+<section id="manifiesto" class="manifiesto">
+  <h2 class="section-title" data-es="Creemos que el conocimiento transforma" data-en="We believe knowledge transforms">Creemos que el conocimiento transforma</h2>
+  <p class="section-subtitle" data-es="Por qué existimos" data-en="Why we exist">Por qué existimos</p>
+  <blockquote>
+    <p data-es="En EMAGES creemos que la formación no debe ser un privilegio, debe ser una oportunidad real para crecer, trabajar y emprender. No enseñamos teoría sin propósito. Enseñamos para hacer, para crear, para trabajar y para avanzar." data-en="At EMAGES we believe training should not be a privilege, it must be a real opportunity to grow, work and undertake. We don't teach theory without purpose. We teach to do, to create, to work and to move forward.">
+      En EMAGES creemos que la formación no debe ser un privilegio, debe ser una oportunidad real para crecer, trabajar y emprender. No enseñamos teoría sin propósito. Enseñamos para hacer, para crear, para trabajar y para avanzar.
+    </p>
+    <br>
+    <p data-es="Creemos en el talento joven. Creemos en quienes viven en zonas rurales. Creemos en quienes quieren superarse sin tener que esperar años para lograrlo." data-en="We believe in young talent. We believe in those who live in rural areas. We believe in those who want to improve themselves without having to wait years to achieve it.">
+      Creemos en el talento joven. Creemos en quienes viven en zonas rurales. Creemos en quienes quieren superarse sin tener que esperar años para lograrlo.
+    </p>
+    <strong data-es="EMAGES no es solo una marca. Es una plataforma de crecimiento." data-en="EMAGES is not just a brand. It is a growth platform.">EMAGES no es solo una marca. Es una plataforma de crecimiento.</strong>
+  </blockquote>
+</section>
+
+<!-- DIVISIONES -->
+<section id="divisiones">
+  <h2 class="section-title" data-es="Divisiones del Ecosistema" data-en="Ecosystem Divisions">Divisiones del Ecosistema</h2>
+  <p class="section-subtitle" data-es="Seis unidades que se complementan bajo una misma visión: crecimiento sostenible, innovación y profesionalismo." data-en="Six units that complement each other under one vision: sustainable growth, innovation and professionalism.">Seis unidades que se complementan bajo una misma visión: crecimiento sostenible, innovación y profesionalismo.</p>
+  
+  <div class="grid">
+    <div class="card">
+      <i data-lucide="graduation-cap" class="icon"></i>
+      <h3>EMAGES Academy</h3>
+      <p data-es="Educación ejecutiva, capacitación y formación profesional. Programas cortos con simuladores reales en áreas empresarial, tecnológica y artística." data-en="Executive education, training and professional development. Short programs with real simulators in business, technology and artistic areas.">Educación ejecutiva, capacitación y formación profesional. Programas cortos con simuladores reales en áreas empresarial, tecnológica y artística.</p>
+      <a href="mailto:academy@emagesgroup.com" class="email">academy@emagesgroup.com</a>
+    </div>
+
+    <div class="card">
+      <i data-lucide="camera" class="icon"></i>
+      <h3>EMAGES Modeling</h3>
+      <p data-es="Modelaje, imagen y representación de talento profesional. Artes escénicas, concursos internacionales y producción de eventos." data-en="Modeling, image and representation of professional talent. Performing arts, international competitions and event production.">Modelaje, imagen y representación de talento profesional. Artes escénicas, concursos internacionales y producción de eventos.</p>
+      <a href="mailto:modeling@emagesgroup.com" class="email">modeling@emagesgroup.com</a>
+    </div>
+
+    <div class="card">
+      <i data-lucide="megaphone" class="icon"></i>
+      <h3>EMAGES Marketing</h3>
+      <p data-es="Estrategia de marca, publicidad y posicionamiento digital. Unidad promotora del ecosistema EMAGES." data-en="Brand strategy, advertising and digital positioning. Promotional unit of the EMAGES ecosystem.">Estrategia de marca, publicidad y posicionamiento digital. Unidad promotora del ecosistema EMAGES.</p>
+      <a href="mailto:marketing@emagesgroup.com" class="email">marketing@emagesgroup.com</a>
+    </div>
+
+    <div class="card">
+      <i data-lucide="shopping-cart" class="icon"></i>
+      <h3>EMAGES Commerce</h3>
+      <p data-es="Comercialización, importaciones y expansión empresarial. Tienda y e-commerce con respaldo de marca." data-en="Commercialization, imports and business expansion. Store and e-commerce with brand backing.">Comercialización, importaciones y expansión empresarial. Tienda y e-commerce con respaldo de marca.</p>
+      <a href="mailto:commerce@emagesgroup.com" class="email">commerce@emagesgroup.com</a>
+    </div>
+
+    <div class="card">
+      <i data-lucide="briefcase" class="icon"></i>
+      <h3>EMAGES Consulting</h3>
+      <p data-es="Gestión contable, planillas y administración financiera. Asesoría empresarial integral." data-en="Accounting management, payroll and financial administration. Comprehensive business consulting.">Gestión contable, planillas y administración financiera. Asesoría empresarial integral.</p>
+      <a href="mailto:consulting@emagesgroup.com" class="email">consulting@emagesgroup.com</a>
+    </div>
+
+    <div class="card">
+      <i data-lucide="user-check" class="icon"></i>
+      <h3>EMAGES Human Capital</h3>
+      <p data-es="Reclutamiento, selección y evaluación de talento humano. Tests psicotécnicos y desarrollo profesional." data-en="Recruitment, selection and evaluation of human talent. Psychotechnical tests and professional development.">Reclutamiento, selección y evaluación de talento humano. Tests psicotécnicos y desarrollo profesional.</p>
+      <a href="mailto:humancapital@emagesgroup.com" class="email">humancapital@emagesgroup.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- REDES GLOBALES -->
+<section id="redes" class="redes">
+  <h2 class="section-title" data-es="Redes Globales EMAGES" data-en="EMAGES Global Networks">Redes Globales EMAGES</h2>
+  <p class="section-subtitle" data-es="Conectando empleo, negocios y talento alrededor del mundo. Comunidades oficiales del ecosistema." data-en="Connecting jobs, business and talent around the world. Official communities of the ecosystem.">Conectando empleo, negocios y talento alrededor del mundo. Comunidades oficiales del ecosistema.</p>
+  
+  <div class="grid">
+    <div class="card">
+      <i data-lucide="globe" class="icon"></i>
+      <h3>Asia Network</h3>
+      <p>Connecting Jobs, Business & Talent Across Asia</p>
+    </div>
+    <div class="card">
+      <i data-lucide="globe" class="icon"></i>
+      <h3>Africa Network</h3>
+      <p>Connecting Jobs, Business & Talent Across Africa</p>
+    </div>
+    <div class="card">
+      <i data-lucide="globe" class="icon"></i>
+      <h3>Russia Network</h3>
+      <p>Connecting Business, Jobs & Talent Across Russia</p>
+    </div>
+    <div class="card">
+      <i data-lucide="globe" class="icon"></i>
+      <h3>Metro Manila</h3>
+      <p>Jobs, Marketplace & Talent in the Philippines</p>
+    </div>
+  </div>
+
+  <!-- FORMULARIO DE REGISTRO PROPIO -->
+  <div class="form-redes">
+    <h4 data-es="Únete a la red oficial" data-en="Join the official network">Únete a la red oficial</h4>
+    <form onsubmit="handleRedesForm(event)">
+      <input type="text" placeholder="Nombre completo / Full name" required>
+      <input type="email" placeholder="Correo electrónico / Email" required>
+      <input type="tel" placeholder="WhatsApp (con código de país)" required>
+      <select required>
+        <option value="" disabled selected data-es="Selecciona tu región" data-en="Select your region">Selecciona tu región</option>
+        <option value="latam">LATAM</option>
+        <option value="asia">Asia</option>
+        <option value="africa">Africa</option>
+        <option value="russia">Russia / Eastern Europe</option>
+        <option value="philippines">Philippines</option>
+        <option value="other" data-es="Otro" data-en="Other">Otro</option>
+      </select>
+      <select required>
+        <option value="" disabled selected data-es="Área de interés" data-en="Area of interest">Área de interés</option>
+        <option value="academy">EMAGES Academy</option>
+        <option value="modeling">EMAGES Modeling</option>
+        <option value="marketing">EMAGES Marketing</option>
+        <option value="commerce">EMAGES Commerce</option>
+        <option value="consulting">EMAGES Consulting</option>
+        <option value="humancapital">EMAGES Human Capital</option>
+      </select>
+      <button type="submit" data-es="Registrarme en la red" data-en="Register to the network">Registrarme en la red</button>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <h3 data-es="Construyamos el crecimiento estratégico" data-en="Let's build strategic growth">Construyamos el crecimiento estratégico</h3>
+  <p data-es="Agenda una conversación con nuestro equipo y diseñemos una estrategia sólida, medible y orientada a resultados." data-en="Schedule a conversation with our team and let's design a solid, measurable and results-oriented strategy.">Agenda una conversación con nuestro equipo y diseñemos una estrategia sólida, medible y orientada a resultados.</p>
+
+  <a class="btn-whatsapp" href="https://wa.me/51930175586?text=Hola%20EMAGES%20GROUP,%20deseo%20solicitar%20información%20y%20una%20asesoría." target="_blank">
+    <i data-lucide="message-circle" style="width:20px;height:20px;"></i>
+    <span data-es="Solicitar Asesoría por WhatsApp" data-en="Request Consultation via WhatsApp">Solicitar Asesoría por WhatsApp</span>
+  </a>
+
+  <div class="contacto-grid">
+    <div class="contacto-item">
+      <h4><i data-lucide="mail" style="width:18px;height:18px;color:var(--accent);"></i> <span data-es="Correo general" data-en="General email">Correo general</span></h4>
+      <a href="mailto:hola@emagesgroup.com">hola@emagesgroup.com</a>
+    </div>
+    <div class="contacto-item">
+      <h4><i data-lucide="user" style="width:18px;height:18px;color:var(--accent);"></i> <span data-es="Alta dirección" data-en="Executive office">Alta dirección</span></h4>
+      <a href="mailto:jgiron@emagesgroup.com">jgiron@emagesgroup.com</a>
+    </div>
+    <div class="contacto-item">
+      <h4><i data-lucide="phone" style="width:18px;height:18px;color:var(--accent);"></i> <span data-es="Teléfono" data-en="Phone">Teléfono</span></h4>
+      <a href="tel:+51930175586">+51 930 175 586</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>EMAGES GROUP</h3>
+      <p data-es="Un ecosistema. Múltiples soluciones. Formación que impulsa, talento que evoluciona, futuro que se construye." data-en="One ecosystem. Multiple solutions. Training that empowers, talent that evolves, future that is built.">Un ecosistema. Múltiples soluciones. Formación que impulsa, talento que evoluciona, futuro que se construye.</p>
+    </div>
+
+    <div>
+      <h4 data-es="Divisiones" data-en="Divisions">Divisiones</h4>
+      <a href="mailto:academy@emagesgroup.com">EMAGES Academy</a>
+      <a href="mailto:modeling@emagesgroup.com">EMAGES Modeling</a>
+      <a href="mailto:marketing@emagesgroup.com">EMAGES Marketing</a>
+      <a href="mailto:commerce@emagesgroup.com">EMAGES Commerce</a>
+      <a href="mailto:consulting@emagesgroup.com">EMAGES Consulting</a>
+      <a href="mailto:humancapital@emagesgroup.com">EMAGES Human Capital</a>
+    </div>
+
+    <div>
+      <h4 data-es="Redes Globales" data-en="Global Networks">Redes Globales</h4>
+      <a href="#redes">Asia Network</a>
+      <a href="#redes">Africa Network</a>
+      <a href="#redes">Russia Network</a>
+      <a href="#redes">Metro Manila</a>
+    </div>
+
+    <div>
+      <h4 data-es="Síguenos" data-en="Follow us">Síguenos</h4>
+      <a href="https://www.facebook.com/emagesgroup.pe" target="_blank">Facebook</a>
+      <a href="https://www.linkedin.com/company/emagesgroup" target="_blank">LinkedIn</a>
+      <a href="https://www.tiktok.com/@emagesgroup" target="_blank">TikTok</a>
+      <a href="https://www.youtube.com/@EmagesGroup" target="_blank">YouTube</a>
+    </div>
+  </div>
+
+  <!-- PIE LEGAL OBLIGATORIO (Manifiesto punto 6) -->
+  <div class="footer-legal">
+    <p>EMAGESGROUP E.I.R.L. – RUC 20611427671</p>
+    <p class="copyright">© 2026 EMAGES GROUP. <span data-es="Todos los derechos reservados." data-en="All rights reserved.">Todos los derechos reservados.</span></p>
+  </div>
+</footer>
+
+<script>
+// Inicializar iconos
+lucide.createIcons();
+
+// Toggle idioma
+let currentLang = "es";
+function toggleLang(){
+  currentLang = currentLang === "es" ? "en" : "es";
+  document.querySelectorAll('[data-es]').forEach(el => {
+    const text = el.getAttribute(`data-${currentLang}`);
+    if(text) {
+      if(el.tagName === 'INPUT' || el.tagName === 'SELECT') {
+        el.placeholder = text;
+      } else {
+        el.innerHTML = text;
+      }
+    }
+  });
+  document.documentElement.lang = currentLang;
+}
+
+// Animación de cards al hacer scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.card').forEach(card => observer.observe(card));
+
+// Manejo del formulario de redes
+function handleRedesForm(e){
+  e.preventDefault();
+  const formData = new FormData(e.target);
+  // Aquí conectas con tu backend o servicio de email (Formspree, EmailJS, etc.)
+  alert(currentLang === 'es' 
+    ? '¡Registro recibido! Te contactaremos pronto por WhatsApp.' 
+    : 'Registration received! We will contact you soon via WhatsApp.');
+  e.target.reset();
+}
+</script>
+
+</body>
+</html>
