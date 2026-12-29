@@ -1,666 +1,94 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="EMAGES GROUP - Ecosistema empresarial de soluciones integrales: educación, talento, marketing, comercio y consultoría.">
-    <title>EMAGES GROUP | Un ecosistema. Múltiples soluciones.</title>
-    
-    <!-- Fuentes -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- Iconos -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <style>
-        :root {
-            --primary: #0F1C2E; /* Azul corporativo */
-            --accent: #F39C12;  /* Dorado */
-            --text: #333333;
-            --light: #F8F9FA;
-            --white: #FFFFFF;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: 'Poppins', sans-serif;
-            color: var(--text);
-            line-height: 1.6;
-            scroll-behavior: smooth;
-        }
-
-        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; }
-
-        /* HEADER */
-        header {
-            position: fixed;
-            top: 0; width: 100%;
-            background: var(--white);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            z-index: 1000;
-            padding: 15px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--primary);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .logo span { color: var(--accent); }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 30px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--primary);
-            font-weight: 500;
-            font-size: 14px;
-            text-transform: uppercase;
-            transition: color 0.3s;
-        }
-
-        nav a:hover { color: var(--accent); }
-
-        /* Dropdown simple */
-        .dropdown { position: relative; }
-        .dropdown-content {
-            display: none;
-            position: absolute;
-            top: 100%; left: 0;
-            background: var(--white);
-            min-width: 200px;
-            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
-            padding: 10px 0;
-            border-top: 3px solid var(--accent);
-        }
-        .dropdown:hover .dropdown-content { display: block; }
-        .dropdown-content a {
-            display: block;
-            padding: 10px 20px;
-            text-transform: none;
-        }
-
-        /* HERO */
-        .hero {
-            height: 100vh;
-            background: linear-gradient(rgba(15,28,46,0.85), rgba(15,28,46,0.85)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920') center/cover;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: var(--white);
-            padding: 0 20px;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 20px;
-            line-height: 1.2;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 800px;
-            margin: 0 auto 40px;
-            font-weight: 300;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 15px 35px;
-            background: var(--accent);
-            color: var(--white);
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: 600;
-            transition: background 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn:hover { background: #d68910; }
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--white);
-            margin-left: 15px;
-        }
-        .btn-outline:hover { background: var(--white); color: var(--primary); }
-
-        /* SECCIONES GENERALES */
-        section { padding: 80px 5%; }
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 50px;
-            position: relative;
-        }
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 60px; height: 4px;
-            background: var(--accent);
-            margin: 15px auto 0;
-        }
-
-        /* NOSOTROS - Cajas Azules */
-        .mv-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            margin-bottom: 60px;
-        }
-        .mv-box {
-            background: var(--primary);
-            color: var(--white);
-            padding: 40px;
-            border-left: 5px solid var(--accent);
-        }
-        .mv-box h3 { color: var(--accent); margin-bottom: 15px; font-size: 1.5rem; }
-
-        /* VALORES */
-        .valores-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-        }
-        .valor-card {
-            text-align: center;
-            padding: 30px 20px;
-            border: 2px solid var(--accent);
-            border-radius: 8px;
-            transition: transform 0.3s;
-        }
-        .valor-card:hover { transform: translateY(-5px); }
-        .valor-card i { color: var(--accent); margin-bottom: 15px; }
-        .valor-card h4 { color: var(--primary); margin-bottom: 10px; }
-
-        /* SERVICIOS */
-        .servicios-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-        .servicio-card {
-            background: var(--white);
-            border: 1px solid #eee;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            transition: all 0.3s;
-        }
-        .servicio-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            border-color: var(--accent);
-        }
-        .servicio-img {
-            height: 200px;
-            background: #ddd;
-            background-size: cover;
-            background-position: center;
-        }
-        .servicio-content { padding: 25px; }
-        .servicio-content h3 { color: var(--primary); margin-bottom: 15px; }
-        .servicio-content p { font-size: 0.95rem; color: #666; }
-
-        /* BOLSA DE TRABAJO */
-        .bolsa-hero {
-            background: var(--primary);
-            color: var(--white);
-            text-align: center;
-            padding: 60px 20px;
-        }
-        .search-box {
-            max-width: 600px;
-            margin: 30px auto;
-            display: flex;
-            gap: 10px;
-        }
-        .search-box input {
-            flex: 1;
-            padding: 15px;
-            border: none;
-            border-radius: 5px;
-            font-size: 1rem;
-        }
-        .job-list {
-            max-width: 900px;
-            margin: 50px auto;
-        }
-        .job-card {
-            background: var(--white);
-            border: 1px solid #eee;
-            padding: 25px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-        }
-        .job-info h4 { color: var(--primary); font-size: 1.2rem; margin-bottom: 5px; }
-        .job-info p { color: #666; font-size: 0.9rem; }
-        .job-meta { text-align: right; }
-        .job-date { font-size: 0.85rem; color: #999; margin-bottom: 10px; }
-
-        /* PUBLICACIONES (Bloques) */
-        .pub-block {
-            margin-bottom: 60px;
-            padding-bottom: 40px;
-            border-bottom: 1px solid #eee;
-        }
-        .pub-block:last-child { border-bottom: none; }
-        .pub-block h3 {
-            color: var(--primary);
-            font-size: 1.8rem;
-            margin-bottom: 30px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        .pub-block h3 i { color: var(--accent); }
-        .pub-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
-        .pub-item {
-            background: var(--light);
-            padding: 20px;
-            border-radius: 8px;
-            border-left: 4px solid var(--accent);
-        }
-
-        /* CONTACTO */
-        .contacto-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-        .contacto-info h3 { color: var(--primary); margin-bottom: 20px; }
-        .contacto-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-        .contacto-item i { color: var(--accent); margin-top: 5px; }
-        .map-container {
-            width: 100%;
-            height: 400px;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 2px solid var(--accent);
-        }
-
-        /* FOOTER */
-        footer {
-            background: var(--primary);
-            color: var(--white);
-            text-align: center;
-            padding: 40px 20px;
-        }
-        .footer-legal {
-            font-size: 0.8rem;
-            opacity: 0.6;
-            margin-top: 20px;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 768px) {
-            nav ul { display: none; } /* Simplificado para móvil */
-            .hero h1 { font-size: 2.5rem; }
-            .mv-grid, .contacto-grid { grid-template-columns: 1fr; }
-            .job-card { flex-direction: column; text-align: center; gap: 20px; }
-            .job-meta { text-align: center; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EMAGES GROUP - Ecosistema empresarial de soluciones integrales.">
+<title>EMAGES GROUP | Un ecosistema. Múltiples soluciones.</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-    <!-- HEADER -->
-    <header>
-        <a href="#inicio" class="logo">EMAGES<span>®</span> GROUP</a>
-        <nav>
-            <ul>
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#nosotros">Nosotros</a></li>
-                <li class="dropdown">
-                    <a href="#servicios">Servicios ▾</a>
-                    <div class="dropdown-content">
-                        <a href="#servicios">Academy</a>
-                        <a href="#servicios">Modeling</a>
-                        <a href="#servicios">Marketing</a>
-                        <a href="#servicios">Commerce</a>
-                        <a href="#servicios">Consulting</a>
-                        <a href="#servicios">Human Capital</a>
-                    </div>
-                </li>
-                <li><a href="#bolsa">Bolsa de Trabajo</a></li>
-                <li><a href="#publicaciones">Publicaciones</a></li>
-                <li><a href="#contacto">Contacto</a></li>
-            </ul>
-        </nav>
-    </header>
+<!-- HEADER (pega aquí el header compartido, con active en Inicio) -->
 
-    <!-- INICIO -->
-    <section id="inicio" class="hero">
-        <div>
-            <h1>Un ecosistema.<br>Múltiples soluciones.</h1>
-            <p>Formación que impulsa. Talento que evoluciona. Futuro que se construye.</p>
-            <a href="#servicios" class="btn">Ver Servicios</a>
-            <a href="#bolsa" class="btn btn-outline">Deja tu CV</a>
-        </div>
-    </section>
+<!-- HERO GENERAL -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Un ecosistema.<br><span class="accent">Múltiples soluciones.</span></h1>
+    <p>Formación, talento, imagen, marca, comercio y gestión empresarial. Todo lo que tu proyecto necesita para crecer, en un solo lugar.</p>
+    <div class="hero-btns">
+      <a href="servicios.html" class="btn btn-primary">Ver Servicios</a>
+      <a href="bolsa.html" class="btn btn-outline">Bolsa de Trabajo</a>
+      <a href="https://tienda.emagesgroup.com" target="_blank" class="btn btn-primary" style="background:#25D366">
+        <i data-lucide="shopping-bag" size="18"></i> Tienda EMAGES
+      </a>
+    </div>
+  </div>
+</section>
 
-    <!-- NOSOTROS -->
-    <section id="nosotros">
-        <h2 class="section-title">Nosotros</h2>
-        
-        <div class="mv-grid">
-            <div class="mv-box">
-                <h3>Misión</h3>
-                <p>Impulsar el desarrollo profesional y empresarial de personas y organizaciones mediante formación práctica, servicios de marketing, gestión de talento y comercio, con estándares internacionales y visión global.</p>
-            </div>
-            <div class="mv-box">
-                <h3>Visión</h3>
-                <p>Ser la plataforma de oportunidades referente en países de recursos limitados, posicionada en dos generaciones (Gen Z y Gen Alpha), compitiendo con ecosistemas empresariales de primer nivel mundial.</p>
-            </div>
-        </div>
+<!-- CIFRAS -->
+<section>
+  <div class="container">
+    <div class="stats">
+      <div class="fade-in"><div class="stat-num">6</div><div class="stat-label">Líneas de servicio</div></div>
+      <div class="fade-in"><div class="stat-num">4</div><div class="stat-label">Redes globales</div></div>
+      <div class="fade-in"><div class="stat-num">2023</div><div class="stat-label">Año de constitución</div></div>
+      <div class="fade-in"><div class="stat-num">10</div><div class="stat-label">Años de visión</div></div>
+    </div>
+  </div>
+</section>
 
-        <h3 style="text-align:center; color:var(--primary); margin-bottom:30px; font-size:1.8rem;">Valores que nos identifican</h3>
-        <div class="valores-grid">
-            <div class="valor-card">
-                <i data-lucide="shield-check" size="40"></i>
-                <h4>Confianza</h4>
-                <p>Base de todas nuestras relaciones.</p>
-            </div>
-            <div class="valor-card">
-                <i data-lucide="award" size="40"></i>
-                <h4>Excelencia</h4>
-                <p>Estándares altos en cada servicio.</p>
-            </div>
-            <div class="valor-card">
-                <i data-lucide="handshake" size="40"></i>
-                <h4>Compromiso</h4>
-                <p>Con el crecimiento de nuestros aliados.</p>
-            </div>
-            <div class="valor-card">
-                <i data-lucide="eye" size="40"></i>
-                <h4>Transparencia</h4>
-                <p>Claridad en procesos y resultados.</p>
-            </div>
-            <div class="valor-card">
-                <i data-lucide="trending-up" size="40"></i>
-                <h4>Impacto</h4>
-                <p>Transformación real y medible.</p>
-            </div>
-        </div>
-    </section>
+<!-- SERVICIOS (resumen) -->
+<section style="background:var(--light)">
+  <div class="container">
+    <h2 class="sec-title">Lo que hacemos</h2>
+    <div class="title-bar"></div>
+    <div class="servicios-grid">
+      <div class="servicio-card fade-in"><div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800')"></div>
+        <div class="servicio-body"><h3>EMAGES Academy</h3><p>Educación ejecutiva, capacitación y formación profesional.</p><a class="tag" href="servicios.html">Ver más →</a></div></div>
+      <div class="servicio-card fade-in"><div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=800')"></div>
+        <div class="servicio-body"><h3>EMAGES Modeling</h3><p>Modelaje, imagen y representación de talento profesional.</p><a class="tag" href="servicios.html">Ver más →</a></div></div>
+      <div class="servicio-card fade-in"><div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1557838923-2985c318be48?w=800')"></div>
+        <div class="servicio-body"><h3>EMAGES Marketing</h3><p>Estrategia de marca, publicidad y posicionamiento digital.</p><a class="tag" href="servicios.html">Ver más →</a></div></div>
+      <div class="servicio-card fade-in"><div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800')"></div>
+        <div class="servicio-body"><h3>EMAGES Commerce</h3><p>Comercialización, importaciones y expansión empresarial.</p><a class="tag" href="https://tienda.emagesgroup.com" target="_blank">Ir a la Tienda →</a></div></div>
+      <div class="servicio-card fade-in"><div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800')"></div>
+        <div class="servicio-body"><h3>EMAGES Consulting</h3><p>Gestión contable, planillas y administración financiera.</p><a class="tag" href="servicios.html">Ver más →</a></div></div>
+      <div class="servicio-card fade-in"><div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800')"></div>
+        <div class="servicio-body"><h3>EMAGES Human Capital</h3><p>Reclutamiento, selección y evaluación de talento humano.</p><a class="tag" href="bolsa.html">Bolsa de Trabajo →</a></div></div>
+    </div>
+  </div>
+</section>
 
-    <!-- SERVICIOS -->
-    <section id="servicios" style="background:var(--light);">
-        <h2 class="section-title">Nuestros Servicios</h2>
-        <p style="text-align:center; max-width:800px; margin:0 auto 50px; font-size:1.1rem;">
-            Soluciones integrales que se complementan bajo una misma visión: crecimiento sostenible, innovación y profesionalismo.
-        </p>
+<!-- REDES GLOBALES -->
+<section class="redes-sec">
+  <div class="container">
+    <h2 class="sec-title">Redes Globales EMAGES</h2>
+    <p class="sec-sub">Conectando empleo, negocios y talento alrededor del mundo.</p>
+    <div class="redes-grid">
+      <div class="red-card fade-in"><i data-lucide="globe" size="40"></i><h3>Asia Network</h3><p>Connecting Jobs, Business & Talent Across Asia</p></div>
+      <div class="red-card fade-in"><i data-lucide="globe" size="40"></i><h3>Africa Network</h3><p>Connecting Jobs, Business & Talent Across Africa</p></div>
+      <div class="red-card fade-in"><i data-lucide="globe" size="40"></i><h3>Russia Network</h3><p>Connecting Business, Jobs & Talent Across Russia</p></div>
+      <div class="red-card fade-in"><i data-lucide="globe" size="40"></i><h3>Metro Manila</h3><p>Jobs, Marketplace & Talent in the Philippines</p></div>
+    </div>
+  </div>
+</section>
 
-        <div class="servicios-grid">
-            <!-- Academy -->
-            <div class="servicio-card">
-                <div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800');"></div>
-                <div class="servicio-content">
-                    <h3>EMAGES Academy</h3>
-                    <p>Educación ejecutiva, capacitación y formación profesional. Incluye el <strong>Programa de Becas Digitales con Futuro</strong> (cursos virtuales).</p>
-                </div>
-            </div>
-            <!-- Modeling -->
-            <div class="servicio-card">
-                <div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=800');"></div>
-                <div class="servicio-content">
-                    <h3>EMAGES Modeling</h3>
-                    <p>Modelaje, imagen y representación de talento profesional. Artes escénicas, concursos y producción de eventos.</p>
-                </div>
-            </div>
-            <!-- Marketing -->
-            <div class="servicio-card">
-                <div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1557838923-2985c318be48?w=800');"></div>
-                <div class="servicio-content">
-                    <h3>EMAGES Marketing</h3>
-                    <p>Estrategia de marca, publicidad y posicionamiento digital. Unidad promotora del ecosistema.</p>
-                </div>
-            </div>
-            <!-- Commerce -->
-            <div class="servicio-card">
-                <div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800');"></div>
-                <div class="servicio-content">
-                    <h3>EMAGES Commerce</h3>
-                    <p>Comercialización, importaciones y expansión empresarial. Tienda y e-commerce con respaldo de marca.</p>
-                </div>
-            </div>
-            <!-- Consulting -->
-            <div class="servicio-card">
-                <div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800');"></div>
-                <div class="servicio-content">
-                    <h3>EMAGES Consulting</h3>
-                    <p>Gestión contable, planillas y administración financiera. Asesoría empresarial integral.</p>
-                </div>
-            </div>
-            <!-- Human Capital -->
-            <div class="servicio-card">
-                <div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800');"></div>
-                <div class="servicio-content">
-                    <h3>EMAGES Human Capital</h3>
-                    <p>Reclutamiento, selección y evaluación de talento humano. Tests psicotécnicos y desarrollo profesional.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- CTA FINAL -->
+<section style="text-align:center">
+  <div class="container">
+    <h2 class="sec-title">Construyamos el crecimiento estratégico</h2>
+    <p class="sec-sub">Agenda una conversación con nuestro equipo y diseñemos una estrategia sólida y orientada a resultados.</p>
+    <a class="btn btn-wa" href="https://wa.me/51930175586?text=Hola%20EMAGES%20GROUP,%20deseo%20información." target="_blank">
+      <i data-lucide="message-circle" size="20"></i> Solicitar Asesoría por WhatsApp
+    </a>
+  </div>
+</section>
 
-    <!-- BOLSA DE TRABAJO -->
-    <section id="bolsa">
-        <div class="bolsa-hero">
-            <h2 style="font-size:2.5rem; margin-bottom:10px;">Bolsa de Trabajo</h2>
-            <p>Encuentra el trabajo que buscabas en las mejores empresas del país.</p>
-            
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="Buscar por cargo, empresa o palabra clave...">
-                <button class="btn" onclick="filterJobs()">Buscar</button>
-            </div>
-        </div>
+<!-- FOOTER (pega aquí el footer compartido) -->
 
-        <div class="job-list" id="jobList">
-            <!-- Ejemplo 1 -->
-            <div class="job-card">
-                <div class="job-info">
-                    <h4>Asistente Administrativo | EMAGES Group</h4>
-                    <p>Buscamos talento organizado para apoyo en gestión documental y atención al cliente.</p>
-                </div>
-                <div class="job-meta">
-                    <div class="job-date">Publicado: Hoy</div>
-                    <a href="#" class="btn" style="padding:10px 20px; font-size:0.9rem;">Postular</a>
-                </div>
-            </div>
-            <!-- Ejemplo 2 -->
-            <div class="job-card">
-                <div class="job-info">
-                    <h4>Ejecutivo de Ventas | Aliado Comercial</h4>
-                    <p>Responsable de cartera de clientes y cumplimiento de metas mensuales.</p>
-                </div>
-                <div class="job-meta">
-                    <div class="job-date">Publicado: Ayer</div>
-                    <a href="#" class="btn" style="padding:10px 20px; font-size:0.9rem;">Postular</a>
-                </div>
-            </div>
-        </div>
-
-        <div style="text-align:center; margin-top:50px;">
-            <h3 style="color:var(--primary); margin-bottom:20px;">¿No encuentras tu vacante ideal?</h3>
-            <a href="https://forms.google.com/TU_FORM_ID" target="_blank" class="btn">
-                <i data-lucide="upload" style="vertical-align:middle; margin-right:8px;"></i>
-                DEJA TU CV
-            </a>
-            <p style="margin-top:15px; font-size:0.9rem; color:#666;">Sube tu PDF y únete a nuestra base de talentos.</p>
-        </div>
-    </section>
-
-    <!-- PUBLICACIONES -->
-    <section id="publicaciones" style="background:var(--light);">
-        <h2 class="section-title">Publicaciones</h2>
-
-        <!-- Bloque 1: Notas de Prensa -->
-        <div class="pub-block">
-            <h3><i data-lucide="newspaper"></i> Notas de Prensa</h3>
-            <div class="pub-grid">
-                <div class="pub-item">
-                    <h4>Lanzamiento oficial de EMAGES GROUP</h4>
-                    <p style="font-size:0.9rem; margin-top:10px;">Comunicado oficial sobre la constitución y visión del ecosistema.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Bloque 2: Impacto Social -->
-        <div class="pub-block">
-            <h3><i data-lucide="heart-handshake"></i> Impacto Social / RSE</h3>
-            <div class="pub-grid">
-                <div class="pub-item">
-                    <h4>Programa Callao con Futuro</h4>
-                    <p style="font-size:0.9rem; margin-top:10px;">Historias de becarios que transformaron su realidad mediante la capacitación digital.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Bloque 3: Casos de Éxito -->
-        <div class="pub-block">
-            <h3><i data-lucide="trophy"></i> Casos de Éxito</h3>
-            <div class="pub-grid">
-                <div class="pub-item">
-                    <h4>De estudiante a socio</h4>
-                    <p style="font-size:0.9rem; margin-top:10px;">Cómo un graduado de Academy construyó su propia agencia de marketing.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Bloque 4: Blog -->
-        <div class="pub-block">
-            <h3><i data-lucide="pen-tool"></i> Blog / Artículos</h3>
-            <div class="pub-grid">
-                <div class="pub-item">
-                    <h4>5 tendencias de RRHH para 2027</h4>
-                    <p style="font-size:0.9rem; margin-top:10px;">Análisis sobre la gestión del talento en la era digital.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Bloque 5: Comunidad -->
-        <div class="pub-block">
-            <h3><i data-lucide="globe"></i> Comunidad / Redes Globales</h3>
-            <div class="pub-grid">
-                <div class="pub-item">
-                    <h4>Asia Network</h4>
-                    <p style="font-size:0.9rem; margin-top:10px;">Conectando talento y oportunidades en el mercado asiático.</p>
-                </div>
-                <div class="pub-item">
-                    <h4>Africa Network</h4>
-                    <p style="font-size:0.9rem; margin-top:10px;">Expansión de oportunidades en mercados emergentes.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACTO -->
-    <section id="contacto">
-        <h2 class="section-title">Contáctanos</h2>
-        
-        <div class="contacto-grid">
-            <div class="contacto-info">
-                <h3>Información de Contacto</h3>
-                
-                <div class="contacto-item">
-                    <i data-lucide="map-pin" size="24"></i>
-                    <div>
-                        <strong>Dirección Fiscal</strong><br>
-                        Calle Alfredo Maldonado 654,<br>
-                        Pueblo Libre, Lima, Perú.
-                    </div>
-                </div>
-
-                <div class="contacto-item">
-                    <i data-lucide="phone" size="24"></i>
-                    <div>
-                        <strong>Teléfono / WhatsApp</strong><br>
-                        <a href="https://wa.me/51930175586" style="color:var(--accent); text-decoration:none;">+51 930 175 586</a>
-                    </div>
-                </div>
-
-                <div class="contacto-item">
-                    <i data-lucide="mail" size="24"></i>
-                    <div>
-                        <strong>Correo Institucional</strong><br>
-                        <a href="mailto:hola@emagesgroup.com" style="color:var(--accent); text-decoration:none;">hola@emagesgroup.com</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="map-container">
-                <!-- Mapa de Google embebido (Pueblo Libre) -->
-                <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.968378857036!2d-77.0750!3d-12.0750!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDA0JzMwLjAiUyA3N8KwMDQnMzAuMCJX!5e0!3m2!1ses!2spe!4v1600000000000!5m2!1ses!2spe" 
-                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
-                </iframe>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <h3 style="color:var(--accent); margin-bottom:10px;">EMAGES® GROUP</h3>
-        <p>Un ecosistema. Múltiples soluciones.</p>
-        
-        <div class="footer-legal">
-            EMAGESGROUP E.I.R.L. – RUC 20611427671<br>
-            © 2026 Todos los derechos reservados.
-        </div>
-    </footer>
-
-    <!-- SCRIPTS -->
-    <script>
-        // Inicializar iconos
-        lucide.createIcons();
-
-        // Buscador de empleos simple
-        function filterJobs() {
-            const input = document.getElementById('searchInput').value.toLowerCase();
-            const jobs = document.getElementsByClassName('job-card');
-            
-            for (let i = 0; i < jobs.length; i++) {
-                const text = jobs[i].textContent.toLowerCase();
-                if (text.includes(input)) {
-                    jobs[i].style.display = "flex";
-                } else {
-                    jobs[i].style.display = "none";
-                }
-            }
-        }
-
-        // Búsqueda en tiempo real
-        document.getElementById('searchInput').addEventListener('keyup', filterJobs);
-    </script>
+<script src="js/main.js"></script>
 </body>
 </html>
