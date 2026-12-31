@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nosotros | EMAGES GROUP</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@latest"></script>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+
 <!-- HEADER (active en Nosotros) -->
 <header>
   <a href="index.html" class="logo">EMAGES<sup>®</sup> GROUP</a>
   <div class="burger">☰</div>
   <nav>
     <ul>
-      <li><a href="index.html" class="active">Inicio</a></li>
-      <li><a href="nosotros.html">Nosotros</a></li>
-      <li class="dropdown">
-        <a href="servicios.html">Servicios ▾</a>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="nosotros.html" class="active">Nosotros</a></li>
+      <li class="dropdown"><a href="servicios.html">Servicios ▾</a>
         <div class="dropdown-menu">
           <a href="servicios.html">EMAGES Academy</a>
           <a href="servicios.html">EMAGES Modeling</a>
@@ -34,15 +35,39 @@
   </nav>
 </header>
 
+<!-- INTRO ESTILO "24 AÑOS" DE BURÓ -->
 <section style="padding-top:140px">
   <div class="container">
-    <h2 class="sec-title">Quiénes somos</h2>
-    <div class="title-bar"></div>
-    <p class="sec-sub">EMAGES® GROUP es un ecosistema empresarial de soluciones integrales que impulsa marcas, personas y proyectos a nivel nacional e internacional. Operamos como grupo, no como una empresa aislada.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center" class="intro-grid">
+      <div style="position:relative;padding:18px">
+        <div style="position:absolute;top:0;left:0;width:100%;height:100%;border:6px solid var(--accent);border-radius:14px;z-index:0"></div>
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900" alt="EMAGES GROUP" style="position:relative;z-index:1;border-radius:10px;width:100%;height:360px;object-fit:cover">
+      </div>
+      <div>
+        <h2 style="font-size:56px;line-height:1;margin-bottom:10px">2023 <span style="color:var(--accent)">—</span> 2036</h2>
+        <h3 style="font-size:22px;margin-bottom:24px">Una visión de 10 años nos respalda</h3>
+        <p style="color:var(--muted);margin-bottom:14px">EMAGES GROUP fue constituida en 2023 con la visión de convertirse en un ecosistema empresarial de soluciones integrales que impulse marcas, personas y proyectos a nivel nacional e internacional.</p>
+        <p style="color:var(--muted);margin-bottom:14px">No operamos como una empresa aislada, sino como un grupo que integra formación, talento, imagen, marca, comercio y gestión bajo una misma dirección.</p>
+        <p style="color:var(--muted)">Creemos en el talento joven y en quienes quieren superarse. Nuestra meta es ser una plataforma de oportunidades real, medible y accesible.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
+<!-- MISIÓN Y VISIÓN -->
+<section style="background:var(--light)">
+  <div class="container">
+    <h2 class="sec-title">Misión y Visión</h2>
+    <div class="title-bar"></div>
     <div class="mv-grid">
-      <div class="mv-box fade-in"><h3>Misión</h3><p>Impulsar el desarrollo profesional y empresarial de personas y organizaciones mediante formación práctica, servicios de marketing, gestión de talento y comercio, con estándares internacionales y visión global.</p></div>
-      <div class="mv-box fade-in"><h3>Visión</h3><p>Ser la plataforma de oportunidades referente en países de recursos limitados, posicionada en dos generaciones (Gen Z y Gen Alpha), compitiendo con ecosistemas empresariales de primer nivel mundial.</p></div>
+      <div class="mv-box fade-in">
+        <h3>Misión</h3>
+        <p>Impulsar el desarrollo profesional y empresarial de personas y organizaciones mediante formación práctica, servicios de marketing, gestión de talento y comercio, con estándares internacionales y visión global.</p>
+      </div>
+      <div class="mv-box fade-in">
+        <h3>Visión</h3>
+        <p>Ser la plataforma de oportunidades referente en países de recursos limitados, posicionada en dos generaciones (Gen Z y Gen Alpha), compitiendo con ecosistemas empresariales de primer nivel mundial.</p>
+      </div>
     </div>
 
     <blockquote style="text-align:center;max-width:850px;margin:60px auto;font-style:italic;color:var(--muted);font-size:18px;line-height:1.9">
@@ -53,7 +78,8 @@
   </div>
 </section>
 
-<section style="background:var(--light)">
+<!-- VALORES -->
+<section>
   <div class="container">
     <h2 class="sec-title">Valores que nos identifican</h2>
     <div class="title-bar"></div>
@@ -67,41 +93,47 @@
   </div>
 </section>
 
-<!-- FOOTER (compartido) -->
+<!-- LIDERAZGO -->
+<section style="background:var(--primary);color:#fff">
+  <div class="container">
+    <h2 class="sec-title" style="color:#fff">Liderazgo</h2>
+    <div class="title-bar"></div>
+    <div style="display:grid;grid-template-columns:300px 1fr;gap:50px;align-items:center;max-width:900px;margin:0 auto" class="lead-grid">
+      <div style="position:relative;padding:14px">
+        <div style="position:absolute;top:0;left:0;width:100%;height:100%;border:5px solid var(--accent);border-radius:14px;z-index:0"></div>
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600" alt="Jhonnatan A. Girón Morales" style="position:relative;z-index:1;border-radius:10px;width:100%;height:320px;object-fit:cover">
+      </div>
+      <div>
+        <h3 style="color:#fff;font-size:26px;margin-bottom:6px">Jhonnatan A. Girón Morales</h3>
+        <p style="color:var(--accent);font-weight:600;margin-bottom:18px;text-transform:uppercase;letter-spacing:1px;font-size:14px">Founder & CEO · EMAGES GROUP</p>
+        <p style="color:rgba(255,255,255,.85);margin-bottom:14px">Empresario peruano con experiencia en gestión de recursos humanos, marketing, comercio y formación. Lidera el ecosistema EMAGES con una visión de largo plazo orientada al crecimiento sostenible, la innovación y el impacto social.</p>
+        <a href="mailto:jgiron@emagesgroup.com" style="color:var(--accent);font-weight:600">jgiron@emagesgroup.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="text-align:center">
+  <div class="container">
+    <h2 class="sec-title">Conoce el ecosistema</h2>
+    <p class="sec-sub">Descubre cómo nuestras seis unidades trabajan juntas para impulsar tu proyecto.</p>
+    <a href="servicios.html" class="btn btn-primary">Ver Servicios</a>
+    <a href="contacto.html" class="btn btn-outline" style="color:var(--primary);border-color:var(--primary);margin-left:15px">Contáctanos</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
 <footer>
   <div class="foot-grid">
-    <div class="foot-col">
-      <h4>EMAGES® GROUP</h4>
-      <p>Un ecosistema. Múltiples soluciones. Formación, talento, marca, comercio y gestión bajo una misma visión.</p>
-    </div>
-    <div class="foot-col">
-      <h4>Servicios</h4>
-      <a href="servicios.html">Academy</a>
-      <a href="servicios.html">Modeling</a>
-      <a href="servicios.html">Marketing</a>
-      <a href="servicios.html">Commerce</a>
-      <a href="servicios.html">Consulting</a>
-      <a href="servicios.html">Human Capital</a>
-    </div>
-    <div class="foot-col">
-      <h4>Síguenos</h4>
-      <a href="https://www.facebook.com/emagesgroup.pe" target="_blank">Facebook</a>
-      <a href="https://www.linkedin.com/company/emagesgroup" target="_blank">LinkedIn</a>
-      <a href="https://www.tiktok.com/@emagesgroup" target="_blank">TikTok</a>
-      <a href="https://www.youtube.com/@EmagesGroup" target="_blank">YouTube</a>
-    </div>
-    <div class="foot-col">
-      <h4>Contacto</h4>
-      <a href="mailto:hola@emagesgroup.com">hola@emagesgroup.com</a>
-      <a href="https://wa.me/51930175586" target="_blank">+51 930 175 586</a>
-      <p style="margin-top:10px">Calle Alfredo Maldonado 654,<br>Pueblo Libre, Lima, Perú</p>
-    </div>
+    <div class="foot-col"><h4>EMAGES® GROUP</h4><p>Un ecosistema. Múltiples soluciones. Formación, talento, imagen, marca, comercio y gestión bajo una misma visión.</p></div>
+    <div class="foot-col"><h4>Servicios</h4><a href="servicios.html">Academy</a><a href="servicios.html">Modeling</a><a href="servicios.html">Marketing</a><a href="servicios.html">Commerce</a><a href="servicios.html">Consulting</a><a href="servicios.html">Human Capital</a></div>
+    <div class="foot-col"><h4>Síguenos</h4><a href="https://www.facebook.com/emagesgroup.pe" target="_blank">Facebook</a><a href="https://www.linkedin.com/company/emagesgroup" target="_blank">LinkedIn</a><a href="https://www.tiktok.com/@emagesgroup" target="_blank">TikTok</a><a href="https://www.youtube.com/@EmagesGroup" target="_blank">YouTube</a></div>
+    <div class="foot-col"><h4>Contacto</h4><a href="mailto:hola@emagesgroup.com">hola@emagesgroup.com</a><a href="https://wa.me/51930175586" target="_blank">+51 930 175 586</a><p style="margin-top:10px;font-size:13px;opacity:.75">Calle Alfredo Maldonado 654,<br>Pueblo Libre, Lima, Perú</p></div>
   </div>
-  <div class="foot-legal">
-    EMAGESGROUP E.I.R.L. – RUC 20611427671<br>
-    © 2026 EMAGES GROUP. Todos los derechos reservados.
-  </div>
+  <div class="foot-legal">EMAGESGROUP E.I.R.L. – RUC 20611427671<br>© 2026 EMAGES GROUP. Todos los derechos reservados.</div>
 </footer>
+
 <script src="js/main.js"></script>
 </body>
 </html>
