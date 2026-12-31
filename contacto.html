@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contacto | EMAGES GROUP</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@latest"></script>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<!-- HEADER (active en Contacto) -->
+
+<!-- HEADER -->
 <header>
   <a href="index.html" class="logo">EMAGES<sup>®</sup> GROUP</a>
   <div class="burger">☰</div>
   <nav>
     <ul>
-      <li><a href="index.html" class="active">Inicio</a></li>
+      <li><a href="index.html">Inicio</a></li>
       <li><a href="nosotros.html">Nosotros</a></li>
-      <li class="dropdown">
-        <a href="servicios.html">Servicios ▾</a>
+      <li class="dropdown"><a href="servicios.html">Servicios ▾</a>
         <div class="dropdown-menu">
           <a href="servicios.html">EMAGES Academy</a>
           <a href="servicios.html">EMAGES Modeling</a>
@@ -29,64 +30,84 @@
       </li>
       <li><a href="bolsa.html">Bolsa de Trabajo</a></li>
       <li><a href="publicaciones.html">Publicaciones</a></li>
-      <li><a href="contacto.html">Contacto</a></li>
+      <li><a href="contacto.html" class="active">Contacto</a></li>
     </ul>
   </nav>
 </header>
 
-<section style="padding-top:140px">
+<!-- HERO -->
+<section class="bolsa-hero" style="background:linear-gradient(rgba(15,28,46,.85),rgba(15,28,46,.85)),url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1600') center/cover">
+  <h1>Contáctanos</h1>
+  <p>Estamos listos para escuchar tu proyecto y diseñar la solución adecuada.</p>
+</section>
+
+<!-- INFO Y MAPA -->
+<section>
   <div class="container">
-    <h2 class="sec-title">Contáctanos</h2>
-    <div class="title-bar"></div>
     <div class="contacto-grid">
+      
+      <!-- Columna Izquierda: Información -->
       <div>
-        <div class="contacto-item"><i data-lucide="map-pin" size="24"></i><div><strong>Dirección Fiscal</strong>Calle Alfredo Maldonado 654,<br>Pueblo Libre, Lima, Perú</div></div>
-        <div class="contacto-item"><i data-lucide="phone" size="24"></i><div><strong>Teléfono / WhatsApp</strong><a href="https://wa.me/51930175586">+51 930 175 586</a></div></div>
-        <div class="contacto-item"><i data-lucide="mail" size="24"></i><div><strong>Correo</strong><a href="mailto:hola@emagesgroup.com">hola@emagesgroup.com</a></div></div>
-        <a class="btn btn-wa" href="https://wa.me/51930175586" target="_blank"><i data-lucide="message-circle" size="20"></i> Escríbenos por WhatsApp</a>
+        <h2 style="font-size:32px;margin-bottom:30px">Información de contacto</h2>
+        
+        <div class="contacto-item">
+          <i data-lucide="map-pin" size="24"></i>
+          <div>
+            <strong>Oficina Fiscal</strong>
+            <p style="color:var(--muted);margin-top:4px">Calle Alfredo Maldonado 654,<br>Pueblo Libre, Lima, Perú</p>
+          </div>
+        </div>
+
+        <div class="contacto-item">
+          <i data-lucide="phone" size="24"></i>
+          <div>
+            <strong>Teléfono / WhatsApp</strong>
+            <p style="color:var(--muted);margin-top:4px">+51 930 175 586</p>
+          </div>
+        </div>
+
+        <div class="contacto-item">
+          <i data-lucide="clock" size="24"></i>
+          <div>
+            <strong>Horario de atención</strong>
+            <p style="color:var(--muted);margin-top:4px">Lunes a Viernes: 9:00 AM - 6:00 PM</p>
+          </div>
+        </div>
+
+        <div style="margin-top:40px">
+          <a class="btn btn-wa" href="https://wa.me/51930175586?text=Hola%20EMAGES%20GROUP,%20deseo%20más%20información." target="_blank">
+            <i data-lucide="message-circle" size="20"></i> Escríbenos por WhatsApp
+          </a>
+          <p style="margin-top:15px;font-size:13px;color:var(--muted)">
+            *Atendemos consultas formales, propuestas de alianzas y solicitudes de servicios.
+          </p>
+        </div>
       </div>
+
+      <!-- Columna Derecha: Mapa -->
       <div class="map-box">
-        <iframe src="https://www.google.com/maps?q=Calle+Alfredo+Maldonado+654,+Pueblo+Libre,+Lima&output=embed" loading="lazy"></iframe>
+        <iframe 
+          src="https://www.google.com/maps?q=Calle+Alfredo+Maldonado+654,+Pueblo+Libre,+Lima&output=embed" 
+          loading="lazy" 
+          allowfullscreen>
+        </iframe>
       </div>
+
     </div>
   </div>
 </section>
 
-<!-- FOOTER (compartido) -->
+<!-- FOOTER -->
 <footer>
   <div class="foot-grid">
-    <div class="foot-col">
-      <h4>EMAGES® GROUP</h4>
-      <p>Un ecosistema. Múltiples soluciones. Formación, talento, marca, comercio y gestión bajo una misma visión.</p>
-    </div>
-    <div class="foot-col">
-      <h4>Servicios</h4>
-      <a href="servicios.html">Academy</a>
-      <a href="servicios.html">Modeling</a>
-      <a href="servicios.html">Marketing</a>
-      <a href="servicios.html">Commerce</a>
-      <a href="servicios.html">Consulting</a>
-      <a href="servicios.html">Human Capital</a>
-    </div>
-    <div class="foot-col">
-      <h4>Síguenos</h4>
-      <a href="https://www.facebook.com/emagesgroup.pe" target="_blank">Facebook</a>
-      <a href="https://www.linkedin.com/company/emagesgroup" target="_blank">LinkedIn</a>
-      <a href="https://www.tiktok.com/@emagesgroup" target="_blank">TikTok</a>
-      <a href="https://www.youtube.com/@EmagesGroup" target="_blank">YouTube</a>
-    </div>
-    <div class="foot-col">
-      <h4>Contacto</h4>
-      <a href="mailto:hola@emagesgroup.com">hola@emagesgroup.com</a>
-      <a href="https://wa.me/51930175586" target="_blank">+51 930 175 586</a>
-      <p style="margin-top:10px">Calle Alfredo Maldonado 654,<br>Pueblo Libre, Lima, Perú</p>
-    </div>
+    <div class="foot-col"><h4>EMAGES® GROUP</h4><p>Un ecosistema. Múltiples soluciones. Formación, talento, imagen, marca, comercio y gestión bajo una misma visión.</p></div>
+    <div class="foot-col"><h4>Servicios</h4><a href="servicios.html">Academy</a><a href="servicios.html">Modeling</a><a href="servicios.html">Marketing</a><a href="servicios.html">Commerce</a><a href="servicios.html">Consulting</a><a href="servicios.html">Human Capital</a></div>
+    <div class="foot-col"><h4>Síguenos</h4><a href="https://www.facebook.com/emagesgroup.pe" target="_blank">Facebook</a><a href="https://www.linkedin.com/company/emagesgroup" target="_blank">LinkedIn</a><a href="https://www.tiktok.com/@emagesgroup" target="_blank">TikTok</a><a href="https://www.youtube.com/@EmagesGroup" target="_blank">YouTube</a></div>
+    <div class="foot-col"><h4>Contacto</h4><a href="https://wa.me/51930175586" target="_blank">Contáctanos por WhatsApp</a><p style="margin-top:10px;font-size:13px;opacity:.75">Calle Alfredo Maldonado 654,<br>Pueblo Libre, Lima, Perú</p></div>
   </div>
-  <div class="foot-legal">
-    EMAGESGROUP E.I.R.L. – RUC 20611427671<br>
-    © 2026 EMAGES GROUP. Todos los derechos reservados.
-  </div>
+  <div class="foot-legal">EMAGESGROUP E.I.R.L. – RUC 20611427671<br>© 2026 EMAGES GROUP. Todos los derechos reservados.</div>
 </footer>
+
 <script src="js/main.js"></script>
 </body>
 </html>
