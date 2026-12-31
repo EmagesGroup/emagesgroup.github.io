@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Servicios | EMAGES GROUP</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@latest"></script>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+
 <!-- HEADER (active en Servicios) -->
 <header>
   <a href="index.html" class="logo">EMAGES<sup>®</sup> GROUP</a>
   <div class="burger">☰</div>
   <nav>
     <ul>
-      <li><a href="index.html" class="active">Inicio</a></li>
+      <li><a href="index.html">Inicio</a></li>
       <li><a href="nosotros.html">Nosotros</a></li>
-      <li class="dropdown">
-        <a href="servicios.html">Servicios ▾</a>
+      <li class="dropdown"><a href="servicios.html" class="active">Servicios ▾</a>
         <div class="dropdown-menu">
           <a href="servicios.html">EMAGES Academy</a>
           <a href="servicios.html">EMAGES Modeling</a>
@@ -34,84 +35,140 @@
   </nav>
 </header>
 
+<!-- INTRO ESTILO BURÓ -->
 <section style="padding-top:140px">
   <div class="container">
-    <h2 class="sec-title">Soluciones con valor agregado</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-bottom:70px" class="intro-grid">
+      <div style="position:relative;padding:18px">
+        <div style="position:absolute;top:0;left:0;width:100%;height:100%;border:6px solid var(--accent);border-radius:14px;z-index:0"></div>
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=900" alt="Equipo EMAGES" style="position:relative;z-index:1;border-radius:10px;width:100%;height:340px;object-fit:cover">
+      </div>
+      <div>
+        <h2 style="font-size:40px;margin-bottom:20px">Soluciones con valor agregado</h2>
+        <p style="color:var(--muted);margin-bottom:14px">En EMAGES desarrollamos una cultura de calidad total, basada en eficiencia y compromiso, generando la confianza de nuestros clientes, estudiantes y aliados.</p>
+        <p style="color:var(--muted);margin-bottom:14px">No vendemos servicios sueltos: integramos soluciones que se complementan bajo una misma visión de crecimiento sostenible.</p>
+        <p style="color:var(--muted)">Desde 2023 buscamos no solo la excelencia en cada servicio, sino formar personas y organizaciones que vean crecimiento real en sus acciones.</p>
+      </div>
+    </div>
+
+    <h2 class="sec-title">Nuestros servicios</h2>
     <div class="title-bar"></div>
-    <p class="sec-sub">No vendemos servicios sueltos: integramos soluciones que se complementan bajo una misma visión. Cada línea es una unidad del ecosistema EMAGES®.</p>
 
     <div class="servicios-grid">
-      <div class="servicio-card fade-in"><div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800')"></div>
-        <div class="servicio-body"><h3>EMAGES Academy</h3>
+
+      <!-- ACADEMY -->
+      <div class="servicio-card fade-in">
+        <div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800')"></div>
+        <div class="servicio-body">
+          <h3>EMAGES Academy</h3>
           <p>Educación ejecutiva, capacitación y formación profesional en áreas empresarial, tecnológica y artística.</p>
-          <div class="beca-note">🎓 <strong>Programa de Becas Digitales con Futuro</strong> — cursos virtuales con certificación privada.</div>
-        </div></div>
+          <ul style="margin:14px 0 0 18px;font-size:14px;color:var(--muted);line-height:1.9">
+            <li>Programas cortos con simuladores reales</li>
+            <li>Certificación privada con respaldo institucional</li>
+            <li>Mentoría y networking</li>
+          </ul>
+          <div class="beca-note">🎓 <strong>Programa de Becas Digitales con Futuro</strong> — cursos virtuales accesibles para todo el país.</div>
+        </div>
+      </div>
 
-      <div class="servicio-card fade-in"><div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=800')"></div>
-        <div class="servicio-body"><h3>EMAGES Modeling</h3>
-          <p>Modelaje, imagen y representación de talento profesional. Artes escénicas, concursos y producción de eventos.</p>
-        </div></div>
+      <!-- MODELING -->
+      <div class="servicio-card fade-in">
+        <div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=800')"></div>
+        <div class="servicio-body">
+          <h3>EMAGES Modeling</h3>
+          <p>Modelaje, imagen y representación de talento profesional.</p>
+          <ul style="margin:14px 0 0 18px;font-size:14px;color:var(--muted);line-height:1.9">
+            <li>Gestión de imagen y portafolios</li>
+            <li>Artes escénicas y producción de eventos</li>
+            <li>Casting y convocatorias</li>
+          </ul>
+        </div>
+      </div>
 
-      <div class="servicio-card fade-in"><div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1557838923-2985c318be48?w=800')"></div>
-        <div class="servicio-body"><h3>EMAGES Marketing</h3>
-          <p>Estrategia de marca, publicidad y posicionamiento digital. Unidad promotora del ecosistema.</p>
-        </div></div>
+      <!-- MARKETING -->
+      <div class="servicio-card fade-in">
+        <div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1557838923-2985c318be48?w=800')"></div>
+        <div class="servicio-body">
+          <h3>EMAGES Marketing</h3>
+          <p>Estrategia de marca, publicidad y posicionamiento digital.</p>
+          <ul style="margin:14px 0 0 18px;font-size:14px;color:var(--muted);line-height:1.9">
+            <li>Branding y gestión de marcas</li>
+            <li>Publicidad y redes sociales</li>
+            <li>SEO y producción audiovisual</li>
+          </ul>
+        </div>
+      </div>
 
-      <div class="servicio-card fade-in"><div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800')"></div>
-        <div class="servicio-body"><h3>EMAGES Commerce</h3>
+      <!-- COMMERCE -->
+      <div class="servicio-card fade-in">
+        <div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800')"></div>
+        <div class="servicio-body">
+          <h3>EMAGES Commerce</h3>
           <p>Comercialización, importaciones y expansión empresarial.</p>
-          <a class="tag" href="https://tienda.emagesgroup.com" target="_blank">🛒 Visita la Tienda EMAGES →</a>
-        </div></div>
+          <ul style="margin:14px 0 0 18px;font-size:14px;color:var(--muted);line-height:1.9">
+            <li>Marketplace por cuenta de terceros</li>
+            <li>Comercio electrónico y distribución</li>
+            <li>Importación y exportación</li>
+          </ul>
+          <a class="tag" href="https://tienda.emagesgroup.com" target="_blank">🛒 Visitar la Tienda →</a>
+        </div>
+      </div>
 
-      <div class="servicio-card fade-in"><div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800')"></div>
-        <div class="servicio-body"><h3>EMAGES Consulting</h3>
-          <p>Gestión contable, planillas y administración financiera. Asesoría empresarial integral.</p>
-        </div></div>
+      <!-- CONSULTING -->
+      <div class="servicio-card fade-in">
+        <div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800')"></div>
+        <div class="servicio-body">
+          <h3>EMAGES Consulting</h3>
+          <p>Gestión contable, planillas y administración financiera.</p>
+          <ul style="margin:14px 0 0 18px;font-size:14px;color:var(--muted);line-height:1.9">
+            <li>Asesoría empresarial y de negocios</li>
+            <li>Planillas y administración</li>
+            <li>Elaboración de proyectos y tesis</li>
+          </ul>
+        </div>
+      </div>
 
-      <div class="servicio-card fade-in"><div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800')"></div>
-        <div class="servicio-body"><h3>EMAGES Human Capital</h3>
-          <p>Reclutamiento, selección y evaluación de talento humano. Tests psicotécnicos.</p>
+      <!-- HUMAN CAPITAL -->
+      <div class="servicio-card fade-in">
+        <div class="servicio-img" style="background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800')"></div>
+        <div class="servicio-body">
+          <h3>EMAGES Human Capital</h3>
+          <p>Reclutamiento, selección y evaluación de talento humano.</p>
+          <ul style="margin:14px 0 0 18px;font-size:14px;color:var(--muted);line-height:1.9">
+            <li>Bolsa de trabajo y captación de CV</li>
+            <li>Tests psicotécnicos</li>
+            <li>Desarrollo y evaluación del talento</li>
+          </ul>
           <a class="tag" href="bolsa.html">📋 Ver Bolsa de Trabajo →</a>
-        </div></div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
 
-<!-- FOOTER (compartido) -->
+<!-- CTA FINAL -->
+<section style="text-align:center;background:var(--light)">
+  <div class="container">
+    <h2 class="sec-title">¿Qué servicio necesita tu proyecto?</h2>
+    <p class="sec-sub">Cuéntanos tu caso y diseñamos la solución adecuada dentro del ecosistema EMAGES®.</p>
+    <a class="btn btn-wa" href="https://wa.me/51930175586?text=Hola%20EMAGES%20GROUP,%20quiero%20información%20sobre%20sus%20servicios." target="_blank">
+      <i data-lucide="message-circle" size="20"></i> Consultar por WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER (igual que el index) -->
 <footer>
   <div class="foot-grid">
-    <div class="foot-col">
-      <h4>EMAGES® GROUP</h4>
-      <p>Un ecosistema. Múltiples soluciones. Formación, talento, marca, comercio y gestión bajo una misma visión.</p>
-    </div>
-    <div class="foot-col">
-      <h4>Servicios</h4>
-      <a href="servicios.html">Academy</a>
-      <a href="servicios.html">Modeling</a>
-      <a href="servicios.html">Marketing</a>
-      <a href="servicios.html">Commerce</a>
-      <a href="servicios.html">Consulting</a>
-      <a href="servicios.html">Human Capital</a>
-    </div>
-    <div class="foot-col">
-      <h4>Síguenos</h4>
-      <a href="https://www.facebook.com/emagesgroup.pe" target="_blank">Facebook</a>
-      <a href="https://www.linkedin.com/company/emagesgroup" target="_blank">LinkedIn</a>
-      <a href="https://www.tiktok.com/@emagesgroup" target="_blank">TikTok</a>
-      <a href="https://www.youtube.com/@EmagesGroup" target="_blank">YouTube</a>
-    </div>
-    <div class="foot-col">
-      <h4>Contacto</h4>
-      <a href="mailto:hola@emagesgroup.com">hola@emagesgroup.com</a>
-      <a href="https://wa.me/51930175586" target="_blank">+51 930 175 586</a>
-      <p style="margin-top:10px">Calle Alfredo Maldonado 654,<br>Pueblo Libre, Lima, Perú</p>
-    </div>
+    <div class="foot-col"><h4>EMAGES® GROUP</h4><p>Un ecosistema. Múltiples soluciones. Formación, talento, imagen, marca, comercio y gestión bajo una misma visión.</p></div>
+    <div class="foot-col"><h4>Servicios</h4><a href="servicios.html">Academy</a><a href="servicios.html">Modeling</a><a href="servicios.html">Marketing</a><a href="servicios.html">Commerce</a><a href="servicios.html">Consulting</a><a href="servicios.html">Human Capital</a></div>
+    <div class="foot-col"><h4>Síguenos</h4><a href="https://www.facebook.com/emagesgroup.pe" target="_blank">Facebook</a><a href="https://www.linkedin.com/company/emagesgroup" target="_blank">LinkedIn</a><a href="https://www.tiktok.com/@emagesgroup" target="_blank">TikTok</a><a href="https://www.youtube.com/@EmagesGroup" target="_blank">YouTube</a></div>
+    <div class="foot-col"><h4>Contacto</h4><a href="mailto:hola@emagesgroup.com">hola@emagesgroup.com</a><a href="https://wa.me/51930175586" target="_blank">+51 930 175 586</a><p style="margin-top:10px;font-size:13px;opacity:.75">Calle Alfredo Maldonado 654,<br>Pueblo Libre, Lima, Perú</p></div>
   </div>
-  <div class="foot-legal">
-    EMAGESGROUP E.I.R.L. – RUC 20611427671<br>
-    © 2026 EMAGES GROUP. Todos los derechos reservados.
-  </div>
+  <div class="foot-legal">EMAGESGROUP E.I.R.L. – RUC 20611427671<br>© 2026 EMAGES GROUP. Todos los derechos reservados.</div>
 </footer>
+
 <script src="js/main.js"></script>
 </body>
 </html>
