@@ -176,5 +176,6 @@ footer{background:linear-gradient(135deg,var(--primary),var(--primary-deep));col
   .job-meta{text-align:center}
   .search-box{flex-direction:column}
   .intro-grid{grid-template-columns:1fr!important}
+  .lead-grid{grid-template-columns:1fr!important;text-align:center}
 }
 </style>
